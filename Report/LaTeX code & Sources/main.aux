@@ -1,0 +1,123 @@
+\relax 
+\providecommand\hyper@newdestlabel[2]{}
+\providecommand\HyField@AuxAddToFields[1]{}
+\providecommand\HyField@AuxAddToCoFields[2]{}
+\citation{baid2021brats}
+\@writefile{toc}{\contentsline {section}{\numberline {1}\hskip -1em.~Introduction}{1}{section.1}\protected@file@percent }
+\newlabel{sec:intro}{{1}{1}{\texorpdfstring {\hskip -1em.~}{}Introduction}{section.1}{}}
+\newlabel{sec:intro@cref}{{[section][1][]1}{[1][1][]1}{}{}{}}
+\@writefile{brf}{\backcite{baid2021brats}{{1}{1}{section.1}}}
+\citation{ronneberger2015u}
+\@writefile{toc}{\contentsline {section}{\numberline {2}\hskip -1em.~Related Work}{2}{section.2}\protected@file@percent }
+\newlabel{sec:related}{{2}{2}{\texorpdfstring {\hskip -1em.~}{}Related Work}{section.2}{}}
+\newlabel{sec:related@cref}{{[section][2][]2}{[1][2][]2}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.1}\hskip -1em.~Volumetric Medical Segmentation}{2}{subsection.2.1}\protected@file@percent }
+\@writefile{brf}{\backcite{ronneberger2015u}{{2}{2.1}{subsection.2.1}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.2}\hskip -1em.~Tri-Planar and 2.5D Architectures}{2}{subsection.2.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {2.3}\hskip -1em.~Anatomical Constraints in Deep Learning}{2}{subsection.2.3}\protected@file@percent }
+\citation{baid2021brats,menze2014multimodal,bakas2017advancing}
+\@writefile{toc}{\contentsline {section}{\numberline {3}\hskip -1em.~Data Description and Pipeline}{3}{section.3}\protected@file@percent }
+\newlabel{sec:data}{{3}{3}{\texorpdfstring {\hskip -1em.~}{}Data Description and Pipeline}{section.3}{}}
+\newlabel{sec:data@cref}{{[section][3][]3}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.1}\hskip -1em.~Dataset Provenance and Modalities}{3}{subsection.3.1}\protected@file@percent }
+\@writefile{brf}{\backcite{baid2021brats}{{3}{3.1}{subsection.3.1}}}
+\@writefile{brf}{\backcite{bakas2017advancing}{{3}{3.1}{subsection.3.1}}}
+\@writefile{brf}{\backcite{menze2014multimodal}{{3}{3.1}{subsection.3.1}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {1}{\ignorespaces Representative mpMRI modalities for a single BraTS 2021 patient. The T1ce sequence uniquely highlights the blood-brain barrier breakdown, providing critical contrast for Enhancing Tumor (ET) localization. The FLAIR sequence delineates the full edematous infiltration, emphasizing the Whole Tumor (WT) extent.}}{3}{figure.caption.1}\protected@file@percent }
+\newlabel{fig:modalities}{{1}{3}{Representative mpMRI modalities for a single BraTS 2021 patient. The T1ce sequence uniquely highlights the blood-brain barrier breakdown, providing critical contrast for Enhancing Tumor (ET) localization. The FLAIR sequence delineates the full edematous infiltration, emphasizing the Whole Tumor (WT) extent}{figure.caption.1}{}}
+\newlabel{fig:modalities@cref}{{[figure][1][]1}{[1][3][]3}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.2}\hskip -1em.~Data-Centric Purification and Cropping}{3}{subsection.3.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.3}\hskip -1em.~Masked Normalization and Patient-Level Scaling}{3}{subsection.3.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.4}\hskip -1em.~Volumetric Context via Thick Slab Extraction}{3}{subsection.3.4}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {3.5}\hskip -1em.~Partitioning and Target Formatting}{3}{subsection.3.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {4}\hskip -1em.~Methodology}{3}{section.4}\protected@file@percent }
+\newlabel{sec:methods}{{4}{3}{\texorpdfstring {\hskip -1em.~}{}Methodology}{section.4}{}}
+\newlabel{sec:methods@cref}{{[section][4][]4}{[1][3][]3}{}{}{}}
+\citation{hu2018squeeze}
+\citation{salehi2017tversky}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.1}\hskip -1em.~Siamese Thick Slab Encoder with Channel Gating}{4}{subsection.4.1}\protected@file@percent }
+\@writefile{brf}{\backcite{hu2018squeeze}{{4}{4.1}{subsection.4.1}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.2}\hskip -1em.~Axial-Anchored Cross-Attention Fusion}{4}{subsection.4.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.3}\hskip -1em.~Anatomically-Constrained Hierarchical Decoder}{4}{subsection.4.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.4}\hskip -1em.~Optimization Strategy: Asymmetric Focal Tversky Loss}{4}{subsection.4.4}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {2}{\ignorespaces Overview of the proposed Biologically-Constrained Tri-Planar Architecture. Thick slab tensors (12 channels) are extracted across the Axial, Coronal, and Sagittal planes and processed through a shared Siamese ResNet-18 SE-Encoder. The features are fused via an Axial-Anchored Cross-Attention module. Finally, the Anatomically-Constrained Hierarchical Decoder enforces the biological hierarchy ($ET \subseteq TC \subseteq WT$) mathematically, ensuring zero spatial contradictions.}}{5}{figure.caption.2}\protected@file@percent }
+\providecommand*\caption@xref[2]{\@setref\relax\@undefined{#1}}
+\newlabel{fig:architecture}{{2}{5}{Overview of the proposed Biologically-Constrained Tri-Planar Architecture. Thick slab tensors (12 channels) are extracted across the Axial, Coronal, and Sagittal planes and processed through a shared Siamese ResNet-18 SE-Encoder. The features are fused via an Axial-Anchored Cross-Attention module. Finally, the Anatomically-Constrained Hierarchical Decoder enforces the biological hierarchy ($ET \subseteq TC \subseteq WT$) mathematically, ensuring zero spatial contradictions}{figure.caption.2}{}}
+\newlabel{fig:architecture@cref}{{[figure][2][]2}{[1][4][]5}{}{}{}}
+\@writefile{brf}{\backcite{salehi2017tversky}{{5}{4.4}{subsection.4.4}}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {4.5}\hskip -1em.~The Obsolescence of Geometric Losses}{6}{subsection.4.5}\protected@file@percent }
+\@writefile{toc}{\contentsline {section}{\numberline {5}\hskip -1em.~Experiments and Results}{6}{section.5}\protected@file@percent }
+\newlabel{sec:experiments}{{5}{6}{\texorpdfstring {\hskip -1em.~}{}Experiments and Results}{section.5}{}}
+\newlabel{sec:experiments@cref}{{[section][5][]5}{[1][6][]6}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.1}\hskip -1em.~Implementation Details and Hardware Constraints}{6}{subsection.5.1}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.2}\hskip -1em.~Evaluation Metrics and Hierarchy Tracking}{6}{subsection.5.2}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.3}\hskip -1em.~Ablation Study: The Architectural Evolution}{6}{subsection.5.3}\protected@file@percent }
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.4}\hskip -1em.~Post-Processing and Threshold Calibration}{6}{subsection.5.4}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {1}{\ignorespaces Comprehensive Ablation Study on the 126-Patient Test Cohort. Evaluating the impact of Orthogonal Epipolar Wasserstein Loss (OEWL) and Hierarchy Penalties. The V5 No-Wass configuration yielded the optimal Global Mean (85.15\%), while the Anatomically-Constrained Hierarchical Decoder maintained an absolute zero TC hierarchy violation rate across all V5 variants.}}{7}{table.caption.3}\protected@file@percent }
+\newlabel{tab:ablation_study}{{1}{7}{Comprehensive Ablation Study on the 126-Patient Test Cohort. Evaluating the impact of Orthogonal Epipolar Wasserstein Loss (OEWL) and Hierarchy Penalties. The V5 No-Wass configuration yielded the optimal Global Mean (85.15\%), while the Anatomically-Constrained Hierarchical Decoder maintained an absolute zero TC hierarchy violation rate across all V5 variants}{table.caption.3}{}}
+\newlabel{tab:ablation_study@cref}{{[table][1][]1}{[1][6][]7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {3}{\ignorespaces Normalized voxel-level confusion matrices restricted strictly to the biological brain parenchyma across the complete 126-patient hold-out cohort. The true-negative (TN) rate is effectively perfect across all regions. The detection difficulty becomes progressively harder from WT to ET. False Positives (FP) rates are impressively minimized (WT: 3.55\%, TC: 9.46\%, ET: 11.73\%), while False Negatives (FN) accurately reflect the diagnostic challenge of identifying residual structures (WT: 9.78\%, TC: 10.90\%, ET: 14.69\%).}}{7}{figure.caption.4}\protected@file@percent }
+\newlabel{fig:confusion_matrices}{{3}{7}{Normalized voxel-level confusion matrices restricted strictly to the biological brain parenchyma across the complete 126-patient hold-out cohort. The true-negative (TN) rate is effectively perfect across all regions. The detection difficulty becomes progressively harder from WT to ET. False Positives (FP) rates are impressively minimized (WT: 3.55\%, TC: 9.46\%, ET: 11.73\%), while False Negatives (FN) accurately reflect the diagnostic challenge of identifying residual structures (WT: 9.78\%, TC: 10.90\%, ET: 14.69\%)}{figure.caption.4}{}}
+\newlabel{fig:confusion_matrices@cref}{{[figure][3][]3}{[1][6][]7}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {4}{\ignorespaces Training dynamics of the V5 Architecture. The dual-axis plot illustrates the smooth minimization of the global loss coupled with the steady plateau of the Validation Dice score, stabilized via the Cosine Annealing scheduler. No severe overfitting is observed despite the high parameter capacity, culminating in a peak Validation Dice of 0.8395 near epoch 18.}}{7}{figure.caption.5}\protected@file@percent }
+\newlabel{fig:learning_curves}{{4}{7}{Training dynamics of the V5 Architecture. The dual-axis plot illustrates the smooth minimization of the global loss coupled with the steady plateau of the Validation Dice score, stabilized via the Cosine Annealing scheduler. No severe overfitting is observed despite the high parameter capacity, culminating in a peak Validation Dice of 0.8395 near epoch 18}{figure.caption.5}{}}
+\newlabel{fig:learning_curves@cref}{{[figure][4][]4}{[1][6][]7}{}{}{}}
+\@writefile{lot}{\contentsline {table}{\numberline {2}{\ignorespaces Impact of Post-Processing Strategies. Applying Test-Time Augmentation (TTA) and the ET Rule to the single optimal V5 No-Wass model yielded the absolute peak performance (85.15\%), demonstrating that ensembling with sub-optimal variants dilutes the predictive precision.}}{7}{table.caption.6}\protected@file@percent }
+\newlabel{tab:ensemble_postprocessing}{{2}{7}{Impact of Post-Processing Strategies. Applying Test-Time Augmentation (TTA) and the ET Rule to the single optimal V5 No-Wass model yielded the absolute peak performance (85.15\%), demonstrating that ensembling with sub-optimal variants dilutes the predictive precision}{table.caption.6}{}}
+\newlabel{tab:ensemble_postprocessing@cref}{{[table][2][]2}{[1][6][]7}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.5}\hskip -1em.~Interpretability and Clinical Safety}{7}{subsection.5.5}\protected@file@percent }
+\@writefile{lof}{\contentsline {figure}{\numberline {5}{\ignorespaces Quantitative progression across the architectural continuum on the unblinded 126-patient test set. The transition to the V5 Flagship model (Thick Slab + Hierarchical Decoder) yields a significant performance leap, peaking at 87.23\% Global Mean Dice.}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:arch_comparison}{{5}{8}{Quantitative progression across the architectural continuum on the unblinded 126-patient test set. The transition to the V5 Flagship model (Thick Slab + Hierarchical Decoder) yields a significant performance leap, peaking at 87.23\% Global Mean Dice}{figure.caption.7}{}}
+\newlabel{fig:arch_comparison@cref}{{[figure][5][]5}{[1][6][]8}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {6}{\ignorespaces Radar representation demonstrating the metric equilibrium achieved by the Flagship V5 Model. The architecture exhibits a nearly circular profile, balancing Precision ($\approx $0.99) and Recall ($\approx $0.92) across all tumor sub-regions without over-optimizing a single metric.}}{8}{figure.caption.7}\protected@file@percent }
+\newlabel{fig:radar_metrics}{{6}{8}{Radar representation demonstrating the metric equilibrium achieved by the Flagship V5 Model. The architecture exhibits a nearly circular profile, balancing Precision ($\approx $0.99) and Recall ($\approx $0.92) across all tumor sub-regions without over-optimizing a single metric}{figure.caption.7}{}}
+\newlabel{fig:radar_metrics@cref}{{[figure][6][]6}{[1][6][]8}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {7}{\ignorespaces Statistical Distribution of Dice Scores across 126 unblinded test patients. The narrow interquartile ranges, particularly for the Whole Tumor (WT), demonstrate exceptional robustness and generalizability across diverse glioma morphologies, with most cases clustering near high Dice values.}}{8}{figure.caption.8}\protected@file@percent }
+\newlabel{fig:boxplot}{{7}{8}{Statistical Distribution of Dice Scores across 126 unblinded test patients. The narrow interquartile ranges, particularly for the Whole Tumor (WT), demonstrate exceptional robustness and generalizability across diverse glioma morphologies, with most cases clustering near high Dice values}{figure.caption.8}{}}
+\newlabel{fig:boxplot@cref}{{[figure][7][]7}{[1][7][]8}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {8}{\ignorespaces Pixel-wise Precision-Recall (PR) Curve for the Flagship V5 model. The near-optimal Area Under the Curve (AUC $>$ 0.997) across all three highly imbalanced sub-regions validates the network's discrimination capability and the efficacy of the asymmetric optimization.}}{8}{figure.caption.9}\protected@file@percent }
+\newlabel{fig:pr_curve}{{8}{8}{Pixel-wise Precision-Recall (PR) Curve for the Flagship V5 model. The near-optimal Area Under the Curve (AUC $>$ 0.997) across all three highly imbalanced sub-regions validates the network's discrimination capability and the efficacy of the asymmetric optimization}{figure.caption.9}{}}
+\newlabel{fig:pr_curve@cref}{{[figure][8][]8}{[1][7][]8}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.6}\hskip -1em.~Qualitative Clinical Audit and Failure Mode Analysis}{8}{subsection.5.6}\protected@file@percent }
+\citation{isensee2021nnu}
+\citation{hatamizadeh2021swinunetr}
+\citation{wang2021transbts}
+\@writefile{lof}{\contentsline {figure}{\numberline {9}{\ignorespaces Qualitative clinical assessment demonstrating the Original FLAIR slice, Ground Truth, Flagship Prediction, and the generated Uncertainty (Variance) Map. The model is highly confident inside the dense tumor interior, while high variance (bright colors) tightly correlates with clinically ambiguous boundaries. This offers valuable, interpretable feedback for radiologists.}}{9}{figure.caption.10}\protected@file@percent }
+\newlabel{fig:uncertainty}{{9}{9}{Qualitative clinical assessment demonstrating the Original FLAIR slice, Ground Truth, Flagship Prediction, and the generated Uncertainty (Variance) Map. The model is highly confident inside the dense tumor interior, while high variance (bright colors) tightly correlates with clinically ambiguous boundaries. This offers valuable, interpretable feedback for radiologists}{figure.caption.10}{}}
+\newlabel{fig:uncertainty@cref}{{[figure][9][]9}{[1][7][]9}{}{}{}}
+\@writefile{toc}{\contentsline {subsection}{\numberline {5.7}\hskip -1em.~Computational Efficiency and SOTA Comparison}{9}{subsection.5.7}\protected@file@percent }
+\@writefile{lot}{\contentsline {table}{\numberline {3}{\ignorespaces Comparison of memory footprint, parameter scale, and diagnostic performance against established 3D baselines. SOTA metrics are referenced from their respective primary publications on BraTS benchmarks.}}{9}{table.caption.12}\protected@file@percent }
+\newlabel{tab:sota_compare}{{3}{9}{Comparison of memory footprint, parameter scale, and diagnostic performance against established 3D baselines. SOTA metrics are referenced from their respective primary publications on BraTS benchmarks}{table.caption.12}{}}
+\newlabel{tab:sota_compare@cref}{{[table][3][]3}{[1][9][]9}{}{}{}}
+\@writefile{brf}{\backcite{isensee2021nnu}{{9}{3}{table.caption.12}}}
+\@writefile{brf}{\backcite{hatamizadeh2021swinunetr}{{9}{3}{table.caption.12}}}
+\@writefile{brf}{\backcite{wang2021transbts}{{9}{3}{table.caption.12}}}
+\@writefile{toc}{\contentsline {section}{\numberline {6}\hskip -1em.~Conclusion}{9}{section.6}\protected@file@percent }
+\newlabel{sec:conclusion}{{6}{9}{\texorpdfstring {\hskip -1em.~}{}Conclusion}{section.6}{}}
+\newlabel{sec:conclusion@cref}{{[section][6][]6}{[1][9][]9}{}{}{}}
+\bibstyle{ieeenat_fullname}
+\bibdata{main}
+\bibcite{baid2021brats}{{1}{2021}{{Baid et~al.}}{{}}}
+\bibcite{bakas2017advancing}{{2}{2017}{{Bakas et~al.}}{{}}}
+\bibcite{hatamizadeh2021swinunetr}{{3}{2021}{{Hatamizadeh et~al.}}{{Hatamizadeh, Nath, Tang, Roth, and Xu}}}
+\bibcite{hu2018squeeze}{{4}{2018}{{Hu et~al.}}{{Hu, Shen, and Sun}}}
+\bibcite{isensee2021nnu}{{5}{2021}{{Isensee et~al.}}{{}}}
+\bibcite{menze2014multimodal}{{6}{2014}{{Menze et~al.}}{{}}}
+\bibcite{ronneberger2015u}{{7}{2015}{{Ronneberger et~al.}}{{Ronneberger, Fischer, and Brox}}}
+\bibcite{salehi2017tversky}{{8}{2017}{{Salehi et~al.}}{{Salehi, Erdogmus, and Gholipour}}}
+\@writefile{lof}{\contentsline {figure}{\numberline {10}{\ignorespaces Qualitative comparison of model inference extremes. \textbf  {(a)} Represents near-clinical quality segmentation. The Enhancing Tumor (yellow) is perfectly encapsulated within the Tumor Core (blue), mirroring the ground truth with extreme boundary fidelity. \textbf  {(b)} Highlights an algorithmic failure mode under difficult anatomical conditions, where small, fragmented tumor components are missed, resulting in severe under-segmentation of the core structures.}}{10}{figure.caption.11}\protected@file@percent }
+\newlabel{fig:best_worst_cases}{{10}{10}{Qualitative comparison of model inference extremes. \textbf {(a)} Represents near-clinical quality segmentation. The Enhancing Tumor (yellow) is perfectly encapsulated within the Tumor Core (blue), mirroring the ground truth with extreme boundary fidelity. \textbf {(b)} Highlights an algorithmic failure mode under difficult anatomical conditions, where small, fragmented tumor components are missed, resulting in severe under-segmentation of the core structures}{figure.caption.11}{}}
+\newlabel{fig:best_worst_cases@cref}{{[figure][10][]10}{[1][9][]10}{}{}{}}
+\bibcite{wang2021transbts}{{9}{2021}{{Wang et~al.}}{{Wang, Chen, Ding, Yu, Zha, and Li}}}
+\newlabel{sec:supplementary}{{6}{12}{Supplementary Material: Exhaustive Qualitative Audit}{section*.14}{}}
+\newlabel{sec:supplementary@cref}{{[section][6][]6}{[1][12][]12}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {11}{\ignorespaces Qualitative inference maps for the baseline Vanilla 2D U-Net. While it performs well on simple geometries (a), it completely misses core regions on difficult cases (b) due to limited geometric context.}}{12}{figure.caption.15}\protected@file@percent }
+\newlabel{fig:supp_vanilla}{{11}{12}{Qualitative inference maps for the baseline Vanilla 2D U-Net. While it performs well on simple geometries (a), it completely misses core regions on difficult cases (b) due to limited geometric context}{figure.caption.15}{}}
+\newlabel{fig:supp_vanilla@cref}{{[figure][11][]11}{[1][12][]12}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {12}{\ignorespaces Inference maps for the initial TPCA V1 architecture. The flat cross-attention mechanism collapses primarily to a coarse WT estimate when confronted with difficult or atypical tumor morphology.}}{12}{figure.caption.16}\protected@file@percent }
+\newlabel{fig:supp_tpcav1}{{12}{12}{Inference maps for the initial TPCA V1 architecture. The flat cross-attention mechanism collapses primarily to a coarse WT estimate when confronted with difficult or atypical tumor morphology}{figure.caption.16}{}}
+\newlabel{fig:supp_tpcav1@cref}{{[figure][12][]12}{[1][12][]12}{}{}{}}
+\@writefile{lof}{\contentsline {figure}{\numberline {13}{\ignorespaces Inference maps for the V2 Flat Fusion baseline. The symmetric self-attention fails to preserve clinically important small regions in the worst-case scenario.}}{12}{figure.caption.17}\protected@file@percent }
+\newlabel{fig:supp_v2flat}{{13}{12}{Inference maps for the V2 Flat Fusion baseline. The symmetric self-attention fails to preserve clinically important small regions in the worst-case scenario}{figure.caption.17}{}}
+\newlabel{fig:supp_v2flat@cref}{{[figure][13][]13}{[1][12][]12}{}{}{}}
+\gdef \@abspage@last{12}

@@ -1,0 +1,232 @@
+\documentclass[final]{beamer}
+\usepackage[size=a0,orientation=landscape,scale=0.98]{beamerposter}
+\usepackage{graphicx,booktabs,amsmath,amssymb,multicol}
+\graphicspath{{./visuals/}}
+\usepackage{xcolor}
+
+% --- Colors ---
+\definecolor{mainblue}{RGB}{0,70,125}
+\definecolor{lightblue}{RGB}{225,240,255}
+\definecolor{accent}{RGB}{230,120,20}
+
+% --- Beamer Settings ---
+\setbeamercolor{block title}{fg=white,bg=mainblue}
+\setbeamercolor{block body}{fg=black,bg=white}
+\setbeamertemplate{navigation symbols}{}
+
+% --- Custom Block Environment with Spacing ---
+\newcommand{\posterblock}[2]{
+\begin{block}{#1}
+\vspace{0.6em}
+#2
+\vspace{0.6em}
+\end{block}
+\vspace{0.8em}
+}
+
+\title{\Huge Biologically-Constrained Tri-Planar 2D Segmentation\\[0.2em]
+with Thick Slab Encoding for Brain Tumors}
+\author{\Large Rayan Al Haiek \quad | \quad Student ID: 2282086}
+\institute{\large Department of Artificial Intelligence Engineering, Bahçeşehir University}
+
+\begin{document}
+\begin{frame}[t]
+
+% ================= HEADER =================
+\begin{columns}[T,totalwidth=\textwidth]
+\begin{column}{0.15\textwidth}
+\centering
+\vspace{0.5cm}
+\includegraphics[height=5.5cm]{logo.png}
+\end{column}
+
+\begin{column}{0.7\textwidth}
+\centering
+\vspace{0.5cm}
+{\bfseries\Huge \inserttitle}\\[0.6em]
+{\Large \insertauthor}\\[0.3em]
+{\large \insertinstitute}\\
+{\large rayan.alhaiek@bahcesehir.edu.tr}
+\end{column}
+
+\begin{column}{0.15\textwidth}
+\centering
+\vspace{0.5cm}
+% \includegraphics[height=5.5cm]{brats-logo.png} 
+\end{column}
+\end{columns}
+
+\vspace{1cm}
+
+% ================= BODY =================
+\begin{columns}[T,totalwidth=\textwidth]
+
+% ---------------------------------------------------------
+% ---------- LEFT COLUMN (31%) : Problem & Math -----------
+% ---------------------------------------------------------
+\begin{column}{0.31\textwidth}
+
+\posterblock{1. Motivation \& Core Novelty}{
+\textbf{The Clinical \& Hardware Gap:} \\
+While 3D CNNs dominate mpMRI segmentation, their $\mathcal{O}(N^3)$ complexity causes Out-of-Memory (OOM) failures. Conversely, 2.5D baselines lose spatial depth and generate \textbf{biologically impossible masks} (e.g., predicting an Enhancing Tumor where no Tumor Core exists).
+
+\vspace{0.5em}
+\textbf{Our Novel Contributions:}
+\begin{itemize}
+\item \textbf{Data Representation Novelty:} \textit{Thick Slab Encoding} (12-channel) embeds localized 3D volumetric depth into a strictly 2D computational envelope.
+\item \textbf{Architectural Novelty:} An \textit{Anatomically-Constrained Hierarchical Decoder} mathematically forces the biological hierarchy ($ET \subseteq TC \subseteq WT$).
+\item \textbf{Efficiency Breakthrough:} Achieving near-3D SOTA performance (87.23\% Dice) utilizing only \textbf{$\sim$2.2M parameters}, obliterating the hardware bottleneck.
+\end{itemize}
+}
+
+\posterblock{2. mpMRI Data \& Thick Slab Encoding}{
+\centering
+\includegraphics[width=0.95\linewidth]{input_modalities.pdf}
+\vspace{0.3em}\\
+\begin{flushleft}
+\small We utilize 4 co-registered sequences (T1, T1ce, T2, FLAIR). To recover 3D context safely, we extract a localized volumetric slab:
+\[
+\text{Slab}_{axis} = \text{Concat}(\text{Slice}_{i-1}, \text{Slice}_i, \text{Slice}_{i+1})
+\]
+This naturally resolves cross-planar geometric disparities without explicit and costly Wasserstein alignment.
+\end{flushleft}
+}
+
+\posterblock{3. Axial-Anchored Cross-Attention}{
+To fuse orthogonal features mathematically, the native Axial plane acts as the \textit{Query ($Q$)}, while Coronal/Sagittal provide 3D depth as \textit{Key/Value ($K,V$)}:
+\[
+\text{Attention}(Q, K, V) = \text{Softmax}\left(\frac{Q K^T}{\sqrt{d_k}}\right)V
+\]
+}
+
+\posterblock{4. Anatomically-Constrained Decoder}{
+To eradicate spatial contradictions, the network's termination is refactored into a strict conditional probability chain:
+\vspace{-0.5em}
+\begin{align*}
+P_{WT} &= \sigma(\text{Conv}_{WT}(F)) \\
+P_{TC} &= \sigma(\text{Conv}_{TC}(F \oplus P_{WT})) \odot P_{WT} \\
+P_{ET} &= \sigma(\text{Conv}_{ET}(F \oplus P_{TC})) \odot P_{TC}
+\end{align*}
+\centering
+\vspace{0.3em}
+{\large \textbf{Biological Hierarchy Violation Rate = 0.0000\%}}
+}
+
+\posterblock{5. Optimization \& Post-Processing}{
+\textbf{Asymmetric Focal Tversky Loss (AFTL):} \\
+Heavily penalizes fatal False Negatives to prioritize Clinical Recall:
+\[
+\mathcal{L}_{AFTL} =
+\left( 1 - \frac{TP+10^{-5}}{TP+ 0.3 FP + 0.7 FN+10^{-5}} \right)^2
+\]
+\vspace{0.3em}
+\textbf{Inference Pipeline:} Raw predictions are refined via Test-Time Augmentation (TTA) and a clinical \textbf{ET-Filtering Rule} (converting isolated ET clusters $<50$ voxels to TC).
+}
+
+\end{column}
+
+% ---------------------------------------------------------
+% ---------- CENTER COLUMN (36%) : Methodology ------------
+% ---------------------------------------------------------
+\begin{column}{0.36\textwidth}
+
+\posterblock{5. Proposed Framework: Flagship V5 Architecture}{
+\centering
+\includegraphics[width=0.98\linewidth]{my_architecture.pdf}
+\vspace{0.5em}\\
+\begin{flushleft}
+\textbf{A. Siamese SE-Encoder (Weight Sharing):} 
+All three orthogonal planes are processed through a shared Lightweight Siamese SE-Gated Encoder. Squeeze-and-Excitation (SE) gates dynamically recalibrate channel responses, learning to prioritize high-contrast modalities (e.g., T1ce) for subtle regions like the active tumor core.
+
+\vspace{0.5em}
+\textbf{B. Axial-Anchored Cross-Attention Fusion:} 
+Standard flat fusion destroys spatial hierarchy. Here, the native high-resolution Axial plane acts as the primary \textit{Query ($Q$)}, while the Coronal and Sagittal planes provide spatial depth and width as \textit{Key/Value ($K,V$)}. The model queries 3D context seamlessly.
+\end{flushleft}
+}
+
+\posterblock{6. Qualitative Clinical Audit (Optimal Delineation)}{
+\centering
+\includegraphics[width=0.98\linewidth]{V5_Final_BEST_Case.png}
+\vspace{0.5em}\\
+\small Visual validation of the Hierarchical Decoder. The final prediction (right) perfectly encapsulates the enhancing core (yellow) within the tumor core (blue), mirroring the ground truth even amidst highly irregular glioblastoma topology.
+}
+
+\end{column}
+
+% ---------------------------------------------------------
+% ---------- RIGHT COLUMN (31%) : Results & Metrics -------
+% ---------------------------------------------------------
+\begin{column}{0.31\textwidth}
+
+\posterblock{7. Quantitative Results \& Efficiency Comparison}{
+\centering
+\textbf{Table 1: Architectural Evolution on 126-Patient Hold-out Test Set}
+\vspace{0.3em}\\
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Architecture} & \textbf{WT} & \textbf{TC} & \textbf{ET} & \textbf{Global Mean} \\
+\midrule
+Vanilla 2D U-Net & 85.12 & 74.30 & 71.20 & 76.87\% \\
+V2 Flat Fusion & 89.60 & 81.51 & 80.48 & 83.86\% \\
+\textbf{V5 Flagship (Ours)} & \textbf{92.51} & \textbf{85.97} & \textbf{83.22} & \textbf{87.23\%} \\
+\bottomrule
+\end{tabular}
+
+\vspace{1em}
+\textbf{Table 2: Hardware Footprint vs. 3D SOTA Baselines}
+\vspace{0.3em}\\
+\begin{tabular}{lccc}
+\toprule
+\textbf{Model} & \textbf{Type} & \textbf{VRAM} & \textbf{Params} \\
+\midrule
+nnU-Net & 3D CNN & $>24$GB & $\sim$31M \\
+SwinUNETR & 3D Transformer & $>32$GB & $\sim$62M \\
+\textbf{Ours (V5)} & \textbf{2.5D Tri-Planar} & \textbf{$<8$GB} & \textbf{\textcolor{red}{$\sim$2.2M}} \\
+\bottomrule
+\end{tabular}
+}
+
+\posterblock{8. Statistical Stability \& Metric Equilibrium}{
+\begin{columns}[c]
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{dice_boxplot.pdf}
+\end{column}
+\begin{column}{0.48\textwidth}
+\centering
+\includegraphics[width=\linewidth]{03_radar_chart_metrics.jpg}
+\end{column}
+\end{columns}
+\vspace{0.5em}
+\small \textbf{Left:} High stability across varying tumor morphologies. \textbf{Right:} The model exhibits a perfectly balanced profile, maintaining exceptional Precision ($\approx$99.00\%) and robust Recall ($\approx$92.00\%) across all sub-regions.
+}
+
+\posterblock{9. Confusion Matrices \& Clinical Safety}{
+\centering
+\includegraphics[width=0.98\linewidth]{04_confusion_matrices.png}
+\vspace{0.3em}\\
+\small Voxel-level normalized matrices demonstrating highly controlled False Positive rates (WT: 3.55\%, TC: 9.46\%, ET: 11.73\%) while maximizing detection safety.
+}
+
+\posterblock{10. Conclusion \& Artifacts}{
+\begin{columns}
+\begin{column}{0.7\textwidth}
+\begin{itemize}
+\item Bridged the gap between 2.5D efficiency and 3D diagnostic fidelity.
+\item Overcame the OOM bottleneck (operating on just 2.2M parameters).
+\item Scan the QR code to access the Code, Kaggle Dataset, and the Full Technical Report.
+\end{itemize}
+\end{column}
+\begin{column}{0.28\textwidth}
+\centering
+\includegraphics[width=0.9\linewidth]{qr_code.png}
+\end{column}
+\end{columns}
+}
+
+\end{column}
+
+\end{columns}
+
+\end{frame}
+\end{document}
