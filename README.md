@@ -65,8 +65,8 @@ To execute the computational notebooks locally, you need Python 3.8+ and the lib
 ### Installation Steps:
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/YourUsername/YourRepositoryName.git](https://github.com/YourUsername/YourRepositoryName.git)
-   cd YourRepositoryName
+   git clone [https://github.com/rayan-alhaiek/Biologically-Constrained_Tri-Planar_2.5D_Segmentation.git](https://github.com/rayan-alhaiek/Biologically-Constrained_Tri-Planar_2.5D_Segmentation.git)
+   cd Biologically-Constrained_Tri-Planar_2.5D_Segmentation
 Install PyTorch with CUDA (Crucial Step):
 
 ⚠️ NOTE: Since this project relies heavily on GPU acceleration for training and inference, it is highly recommended to install the CUDA-enabled version of PyTorch before installing the rest of the requirements. Please visit the official PyTorch website to get the correct installation command tailored to your specific OS and CUDA version.
