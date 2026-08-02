@@ -13,7 +13,7 @@ This project introduces a hybrid Tri-Planar 2D architecture for the segmentation
 ---
 
 ## 📂 Project Structure
-The main directory `Rayan_AlHaiek_Final_Project_2282086` contains the following components:
+The main directory contains the following components:
 
 ### 1. `Code/`
 * **`0_data_preprocessing_final.ipynb`**: Data processing notebook handling dynamic bounding-box cropping, masked Z-score normalization, and conversion of raw MRI scans from the heavy NIfTI format to lightweight `.npz` arrays to accelerate training.
